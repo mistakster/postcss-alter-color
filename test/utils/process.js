@@ -5,17 +5,10 @@ const alterColorPlugin = require('../../lib/index');
  * Process input css with options passed
  * @param {String} css
  * @param {Object} options
- * @return {Object}
+ * @return {Promise<String>}
  */
 module.exports = function (css, options) {
-  const lazyResult = postcss()
-    .use(alterColorPlugin(options))
+  return postcss([alterColorPlugin(options)])
     .process(css, {from: undefined})
-    .then(result => result.css.toString());
-
-  lazyResult.andMatchSnapshot = function () {
-    return this.then(css => expect(css).toMatchSnapshot());
-  };
-
-  return lazyResult;
+    .then(result => result.css);
 };

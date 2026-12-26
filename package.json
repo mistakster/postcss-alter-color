@@ -4,10 +4,11 @@
   "description": "A PostCSS plugin to replace one color with another",
   "main": "lib/index.js",
   "files": [
-    "lib/*"
+    "lib/*",
+    "index.d.ts"
   ],
   "scripts": {
-    "test": "jest"
+    "test": "node --test test/*.spec.js && tsc -p test/types"
   },
   "repository": {
     "type": "git",
@@ -37,15 +38,18 @@
   },
   "homepage": "https://github.com/mistakster/postcss-alter-color#readme",
   "engines": {
-    "node": ">=6",
-    "npm": "^3.0.0"
+    "node": ">=22"
   },
   "dependencies": {
-    "css-tree": "^1.0.0-alpha.34",
     "parse-color": "^1.0.0",
-    "postcss": "^7.0.18"
+    "postcss-value-parser": "^4.2.0"
+  },
+  "peerDependencies": {
+    "postcss": "^8"
   },
   "devDependencies": {
-    "jest": "^24.9.0"
-  }
+    "postcss": "^8",
+    "typescript": "~5.9.3"
+  },
+  "types": "index.d.ts"
 }
