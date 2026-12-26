@@ -1,3 +1,5 @@
+const assert = require('node:assert/strict');
+const { it } = require('node:test');
 const process = require('./utils/process');
 
 it('should alter rgb colors', () => {
@@ -8,7 +10,11 @@ div {
 `;
 
   return process(source, {from: 'black', to: 'rgb(255,0,0)'})
-    .andMatchSnapshot();
+    .then(result => assert.equal(result, `
+div {
+  color: rgb(255,0,0);
+}
+`));
 });
 
 it('should replace an rgb color with the keyword', () => {
@@ -19,7 +25,11 @@ div {
 `;
 
   return process(source, {from: 'black', to: 'red'})
-    .andMatchSnapshot();
+    .then(result => assert.equal(result, `
+div {
+  color: red;
+}
+`));
 });
 
 it('should replace an rgb color with the short hex color', () => {
@@ -30,7 +40,11 @@ div {
 `;
 
   return process(source, {from: 'black', to: '#f00'})
-    .andMatchSnapshot();
+    .then(result => assert.equal(result, `
+div {
+  color: #f00;
+}
+`));
 });
 
 it('should replace an rgb color with the full hex color', () => {
@@ -41,7 +55,11 @@ div {
 `;
 
   return process(source, {from: 'black', to: '#ff3fe0'})
-    .andMatchSnapshot();
+    .then(result => assert.equal(result, `
+div {
+  color: #ff3fe0;
+}
+`));
 });
 
 it('should replace an rgb color with the hsl color', () => {
@@ -52,5 +70,9 @@ div {
 `;
 
   return process(source, {from: 'black', to: 'hsl(0,100%,50%)'})
-    .andMatchSnapshot();
+    .then(result => assert.equal(result, `
+div {
+  color: hsl(0,100%,50%);
+}
+`));
 });

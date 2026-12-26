@@ -1,3 +1,5 @@
+const assert = require('node:assert/strict');
+const { it } = require('node:test');
 const process = require('./utils/process');
 
 it('should alter a color and leave alpha channel untouched', () => {
@@ -9,7 +11,11 @@ div {
 `;
 
   return process(source, options)
-    .andMatchSnapshot();
+    .then(result => assert.equal(result, `
+div {
+  color: rgba(255,0,0,0.5);
+}
+`));
 });
 
 it('should not alter a color with different alpha channel', () => {
@@ -21,7 +27,11 @@ div {
 `;
 
   return process(source, options)
-    .andMatchSnapshot();
+    .then(result => assert.equal(result, `
+div {
+  color: rgba(0,0,0,0.5);
+}
+`));
 });
 
 it('should alter both rgb(), rgba(), hsl() and hsla() colors', () => {
@@ -36,5 +46,12 @@ div {
 `;
 
   return process(source, options)
-    .andMatchSnapshot();
+    .then(result => assert.equal(result, `
+div {
+  border: solid 1px red;
+  color: rgba(255,0,0,0.5);
+  background-color: red;
+  outline: 1px solid rgba(255,0,0,0.9);
+}
+`));
 });

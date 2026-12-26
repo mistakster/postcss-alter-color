@@ -1,3 +1,5 @@
+const assert = require('node:assert/strict');
+const { it } = require('node:test');
 const process = require('./utils/process');
 
 it('should alter short hex colors', () => {
@@ -8,7 +10,11 @@ div {
 `;
 
   return process(source, {from: 'black', to: '#f00'})
-    .andMatchSnapshot();
+    .then(result => assert.equal(result, `
+div {
+  color: #f00;
+}
+`));
 });
 
 it('should replace a short hex with full hex color', () => {
@@ -19,7 +25,11 @@ div {
 `;
 
   return process(source, {from: 'black', to: '#ff3fe0'})
-    .andMatchSnapshot();
+    .then(result => assert.equal(result, `
+div {
+  color: #ff3fe0;
+}
+`));
 });
 
 it('should replace a short hex color in a complex value', () => {
@@ -32,7 +42,13 @@ div {
 `;
 
   return process(source, {from: 'black', to: '#f00'})
-    .andMatchSnapshot();
+    .then(result => assert.equal(result, `
+div {
+  color: #f00;
+  border: 1px solid #fff;
+  outline: 1px solid #f00
+}
+`));
 });
 
 it('should alter full hex colors', () => {
@@ -43,7 +59,11 @@ div {
 `;
 
   return process(source, {from: 'black', to: '#ff3fe0'})
-    .andMatchSnapshot();
+    .then(result => assert.equal(result, `
+div {
+  color: #ff3fe0;
+}
+`));
 });
 
 it('should alter a full hex color in a complex value', () => {
@@ -55,7 +75,12 @@ div {
 }`;
 
   return process(source, {from: 'black', to: '#ff3fe0'})
-    .andMatchSnapshot();
+    .then(result => assert.equal(result, `
+div {
+  color: #ff3fe0;
+  border: 1px solid #ffffff;
+  outline: 1px solid #ff3fe0;
+}`));
 });
 
 it('should use shorter value if it’s possible', () => {
@@ -66,7 +91,11 @@ div {
 `;
 
   return process(source, {from: 'black', to: '#ff0000'})
-    .andMatchSnapshot();
+    .then(result => assert.equal(result, `
+div {
+  color: #f00;
+}
+`));
 });
 
 it('should replace a hex color with rgb() function', () => {
@@ -77,7 +106,11 @@ div {
 `;
 
   return process(source, {from: 'black', to: 'rgb(55,55,55)'})
-    .andMatchSnapshot();
+    .then(result => assert.equal(result, `
+div {
+  color: rgb(55,55,55);
+}
+`));
 });
 
 it('should replace a hex color with rgba() function', () => {
@@ -88,7 +121,11 @@ div {
 `;
 
   return process(source, {from: 'black', to: 'rgba(55,55,55,0.5)'})
-    .andMatchSnapshot();
+    .then(result => assert.equal(result, `
+div {
+  color: rgba(55,55,55,0.5);
+}
+`));
 });
 
 it('should replace a hex color with hsl() function', () => {
@@ -99,7 +136,11 @@ div {
 `;
 
   return process(source, {from: 'black', to: 'hsl(30,67%,17%)'})
-    .andMatchSnapshot();
+    .then(result => assert.equal(result, `
+div {
+  color: hsl(30,67%,17%);
+}
+`));
 });
 
 it('should replace a hex color with hsla() function', () => {
@@ -110,7 +151,11 @@ div {
 `;
 
   return process(source, {from: 'black', to: 'hsla(30,67%,17%,0.5)'})
-    .andMatchSnapshot();
+    .then(result => assert.equal(result, `
+div {
+  color: hsla(30,67%,17%,0.5);
+}
+`));
 });
 
 it('should replace a hex color with a keyword', () => {
@@ -121,5 +166,9 @@ div {
 `;
 
   return process(source, {from: 'black', to: 'red'})
-    .andMatchSnapshot();
+    .then(result => assert.equal(result, `
+div {
+  color: red;
+}
+`));
 });

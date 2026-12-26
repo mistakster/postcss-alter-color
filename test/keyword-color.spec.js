@@ -1,3 +1,5 @@
+const assert = require('node:assert/strict');
+const { it } = require('node:test');
 const process = require('./utils/process');
 
 it('should alter a color keyword in a single property', () => {
@@ -8,7 +10,11 @@ div {
 `;
 
   return process(source, {from: 'black', to: 'red'})
-    .andMatchSnapshot();
+    .then(result => assert.equal(result, `
+div {
+  color: red
+}
+`));
 });
 
 it('should replace a color keyword with hex color', () => {
@@ -19,7 +25,11 @@ div {
 `;
 
   return process(source, {from: 'black', to: '#fffeee'})
-    .andMatchSnapshot();
+    .then(result => assert.equal(result, `
+div {
+  color: #fffeee
+}
+`));
 });
 
 it('should replace a color keyword with short hex color', () => {
@@ -30,7 +40,11 @@ div {
 `;
 
   return process(source, {from: 'black', to: '#79b'})
-    .andMatchSnapshot();
+    .then(result => assert.equal(result, `
+div {
+  color: #79b
+}
+`));
 });
 
 it('should replace a color keyword with rgb() function', () => {
@@ -41,7 +55,11 @@ div {
 `;
 
   return process(source, {from: 'black', to: 'rgb(55,55,55)'})
-    .andMatchSnapshot();
+    .then(result => assert.equal(result, `
+div {
+  color: rgb(55,55,55);
+}
+`));
 });
 
 it('should replace a color keyword with rgba() function', () => {
@@ -52,7 +70,11 @@ div {
 `;
 
   return process(source, {from: 'black', to: 'rgba(55,55,55,0.5)'})
-    .andMatchSnapshot();
+    .then(result => assert.equal(result, `
+div {
+  color: rgba(55,55,55,0.5);
+}
+`));
 });
 
 it('should replace a color keyword with hsl() function', () => {
@@ -63,7 +85,11 @@ div {
 `;
 
   return process(source, {from: 'black', to: 'hsl(30,67%,17%)'})
-    .andMatchSnapshot();
+    .then(result => assert.equal(result, `
+div {
+  color: hsl(30,67%,17%);
+}
+`));
 });
 
 it('should replace a color keyword with hsla() function', () => {
@@ -74,7 +100,11 @@ div {
 `;
 
   return process(source, {from: 'black', to: 'hsla(30,67%,17%,0.5)'})
-    .andMatchSnapshot();
+    .then(result => assert.equal(result, `
+div {
+  color: hsla(30,67%,17%,0.5);
+}
+`));
 });
 
 it('should alter a color keyword in a single property and don’t touch others', () => {
@@ -88,7 +118,14 @@ div {
 `;
 
   return process(source, {from: 'black', to: 'red'})
-    .andMatchSnapshot();
+    .then(result => assert.equal(result, `
+div {
+  color: red;
+  border: none;
+  width: 100%;
+  height: 50px;
+}
+`));
 });
 
 it('should alter a color keyword in the complex values', () => {
@@ -101,5 +138,11 @@ div {
 `;
 
   return process(source, {from: 'black', to: 'red'})
-    .andMatchSnapshot();
+    .then(result => assert.equal(result, `
+div {
+  color: red;
+  border: 1px solid white;
+  outline: 1px solid red
+}
+`));
 });
