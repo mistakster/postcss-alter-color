@@ -45,7 +45,7 @@ body {
 }
 
 #article {
-  border: solid 1px rgba(47,79,79,0.4);
+  border: solid 1px rgba(47, 79, 79, 0.4);
 }
 
 .p {
@@ -59,7 +59,7 @@ circle {
 
 @media screen and (min-width: 480px) {
   body {
-    color: hsla(180,25%,25%,0.5);
+    color: hsla(180, 25%, 25%, 0.5);
     outline: solid #556832 1px;
   }
 }
